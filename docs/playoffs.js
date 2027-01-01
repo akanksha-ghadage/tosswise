@@ -1,0 +1,1 @@
+const PLAYOFFS={"seasons":[2008,2026],"field":{"playoffs":[63.5,52.1,73.6,74],"league":[66.6,63.8,69.2,1169],"gap":-3.4,"p":0.6},"won":{"playoffs":[55.4,44.1,66.2,74],"league":[51.1,48.2,54.0,1160],"gap":4.1,"p":0.55},"league_then":51.3,"league_now":77.4};

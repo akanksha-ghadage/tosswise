@@ -54,3 +54,14 @@ ask();
   const tip = $("tip"); document.querySelectorAll(".pt").forEach(g => { g.onmousemove = e => { tip.textContent = g.dataset.t; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = e.clientY + 14 + "px"; }; g.onmouseleave = () => tip.style.display = "none"; });
 })();
 $("teams").innerHTML = `<tr><th>Team</th><th class="n">Tosses won</th><th class="n">Went against the rule</th></tr>` + D.teams.map(t => `<tr><td>${esc(t[0])}</td><td class="n">${t[1]}</td><td class="n">${t[2]}%</td></tr>`).join("");
+
+/* ---- IPL playoffs ---- */
+(function () {
+  const f = PLAYOFFS.field, W = 900, L = 190, R = 90, x = v => L + v / 100 * (W - L - R); let s = "";
+  [0, 25, 50, 75, 100].forEach(v => { s += `<line x1="${x(v)}" x2="${x(v)}" y1="8" y2="122" stroke="#dde2ec"/><text x="${x(v)}" y="142" text-anchor="middle" font-size="14" fill="#56607a">${v}%</text>`; });
+  [["Playoffs", f.playoffs, "#2a78d6"], ["League matches", f.league, "#8a93a8"]].forEach(([n, d, c], i) => { const y = 20 + i * 52;
+    s += `<text x="0" y="${y + 15}" font-size="16" font-weight="600" fill="#14213d">${n}</text><text x="0" y="${y + 33}" font-size="13" fill="#56607a">${d[3].toLocaleString()} matches</text><rect x="${L}" y="${y}" width="${x(d[0]) - L}" height="32" rx="4" fill="${c}"/><line x1="${x(d[1])}" x2="${x(d[2])}" y1="${y + 16}" y2="${y + 16}" stroke="#14213d" stroke-width="2"/><text x="${x(d[2]) + 10}" y="${y + 22}" font-size="17" font-weight="700" fill="#14213d">${Math.round(d[0])}%</text>`; });
+  $("po").innerHTML = `<svg viewBox="0 0 ${W} 150" role="img" aria-label="Toss winner chose to field in ${f.playoffs[0]}% of playoff matches and ${f.league[0]}% of league matches">${s}</svg>`;
+  $("po1").textContent = `Within the same seasons, captains fielded first ${Math.abs(f.gap)} points ${f.gap < 0 ? "less" : "more"} often in playoffs. Chance alone could easily cause that (p = ${f.p.toFixed(2)}).`;
+  $("po2").textContent = `With only ${f.playoffs[3]} playoff matches, a difference smaller than about 16 points could stay hidden.`;
+})();

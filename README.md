@@ -17,6 +17,10 @@ Winning the toss lets a captain choose, but in 13,587 T20 matches the toss winne
 
 Captains went against the rule in 41% of tosses. After adjusting for team strength, the gap was 3.3 points (p = 0.0007).
 
+## Do captains choose differently in IPL playoffs?
+
+I expected pressure to change the captain's toss decision, but I found no clear change. From 2008 to 2026, the toss winner chose to field in 64% of 74 playoff matches and 67% of 1,169 league matches. Within the same seasons the gap was 3.4 points, which chance alone could easily cause (p = 0.60). With so few playoff matches, a difference smaller than about 16 points could stay hidden. Code: `src/playoffs.py`.
+
 ## How it works
 
 1. A coin decides who chooses, so the toss winner is not usually the stronger team. That makes the comparison fair.
@@ -48,6 +52,7 @@ python src/load.py
 python src/rule.py
 python src/check.py
 python src/export.py
+python src/playoffs.py
 python -m pytest tests
 ```
 
@@ -57,6 +62,7 @@ python -m pytest tests
 | `src/rule.py` | Gives each match a chasing chance from earlier matches only |
 | `src/check.py` | Tests the finding against team strength, chance, single grounds and years |
 | `src/export.py` | Writes the data the page reads |
+| `src/playoffs.py` | Compares toss choices in IPL playoff and league matches |
 | `tests/` | Checks that the rule never sees future or same-day results |
 
 ## Data and licence
